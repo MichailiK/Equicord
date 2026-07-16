@@ -214,14 +214,23 @@ function NavidromeSettings() {
             <TextSetting name="Client ID" description="Optional Discord Application Client ID." settingsKey="nd_clientId" placeholder="1470554657506984069" />
             <SelectSetting name="Album Art Mode" description="How to fetch album art." settingsKey="nd_albumArtMode" options={[
                 { label: "None", value: "none" },
-                { label: "Navidrome Instance (Exposes Server URL. One-time auth sent.)", value: "instance" },
+                { label: "Cover Art Archive (Requires MusicBrainz tags)", value: "coverartarchive" },
                 { label: "Last.fm API (Sends Metadata to last.fm)", value: "lastfm" },
+                { label: "Navidrome via Cover Proxy (Self hosted)", value: "proxy" },
             ]} />
             {nd_albumArtMode === "lastfm" && (
                 <TextSetting name="Last.fm API Key" description="Optional: Provide your own Last.fm API Key (leaves default if empty)." settingsKey="nd_lastfmApiKey" placeholder="feff915bf5987580c9dc354d523dc6b9" />
             )}
+            {nd_albumArtMode === "proxy" && (
+                <>
+                    <TextSetting name="Cover Proxy URL" description="Public URL of your cover proxy, see coverProxy/README.md." settingsKey="nd_coverProxyUrl" placeholder="https://covers.example.com" />
+                    <TextSetting name="Cover Proxy Secret" description="Signing secret shared with your cover proxy." settingsKey="nd_coverProxySecret" />
+                </>
+            )}
             <SwitchSetting name="Show Small Image" description="Show Navidrome logo in bottom right of album art." settingsKey="nd_showSmallImage" />
             <SwitchSetting name="Show Album" description="Show album name in presence." settingsKey="nd_showAlbum" />
+            <SwitchSetting name="Artist Link" description="Link the state line to the artist on ListenBrainz. Turn off if your state format doesn't show the artist." settingsKey="nd_artistLink" />
+            <SwitchSetting name="Romanize CJK Artists" description="Show the artist sort name without commas when the artist name is mostly CJK characters, e.g. Denda Yuya instead of 傳田有矢." settingsKey="nd_cjkSortName" />
             <SelectSetting name="Activity Type" description="Which type of activity to display." settingsKey="nd_activityType" options={[
                 { label: "Listening", value: 2 },
                 { label: "Playing", value: 0 },

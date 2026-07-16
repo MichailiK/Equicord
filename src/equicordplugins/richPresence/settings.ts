@@ -366,13 +366,20 @@ export const settings = definePluginSettings({
         default: true,
         hidden: true,
     },
+    nd_artistLink: {
+        description: "Link the state line to the artist on ListenBrainz.",
+        type: OptionType.BOOLEAN,
+        default: true,
+        hidden: true,
+    },
     nd_albumArtMode: {
         description: "How to fetch album art.",
         type: OptionType.SELECT,
         options: [
             { label: "None", value: "none", default: true },
-            { label: "Navidrome Instance (Exposes Server URL to Discord, no auth sent)", value: "instance" },
+            { label: "Cover Art Archive (Requires MusicBrainz tags)", value: "coverartarchive" },
             { label: "Last.fm API (Sends track metadata to Last.fm)", value: "lastfm" },
+            { label: "Navidrome via Cover Proxy", value: "proxy" },
         ],
         hidden: true,
     },
@@ -380,6 +387,24 @@ export const settings = definePluginSettings({
         description: "Optional Last.fm API Key",
         type: OptionType.STRING,
         default: "",
+        hidden: true,
+    },
+    nd_coverProxyUrl: {
+        description: "Cover Proxy URL",
+        type: OptionType.STRING,
+        default: "",
+        hidden: true,
+    },
+    nd_coverProxySecret: {
+        description: "Cover Proxy Signing Secret",
+        type: OptionType.STRING,
+        default: "",
+        hidden: true,
+    },
+    nd_cjkSortName: {
+        description: "Show the artist sort name without commas when the artist name is mostly CJK characters.",
+        type: OptionType.BOOLEAN,
+        default: false,
         hidden: true,
     },
     nd_refreshInterval: {
